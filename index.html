@@ -1,12 +1,136 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Computation As Modern Day Religion</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Computation as Modern-Day Religion</title>
+  <!-- IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- Canela Blackletter: load early so the headline types in the right font -->
+  <link rel="preload" href="assets/fonts/CanelaBlackletter-Medium-Trial.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <script src="script.js"></script>
+
+  <!-- Everything sits on one fixed stage; scrolling drives what happens on it -->
+  <main class="stage" id="stage">
+    <canvas class="stars" id="stars" aria-hidden="true"></canvas>
+
+    <!-- PART 1 — Intro -->
+    <div class="intro__center" id="introCenter">
+      <h1 class="intro__text" id="introText" aria-label="Welcome to the Future of Religion."></h1>
+      <p class="sound-note" id="soundNote">This experience uses sound.</p>
+    </div>
+
+    <!-- PART 2 — The hands -->
+    <div class="hand hand--robot" id="robotHand">
+      <img src="assets/images/robot.png" alt="A robotic hand reaching out">
+    </div>
+    <div class="hand hand--human" id="humanHand">
+      <img src="assets/images/hand.png" alt="A human hand reaching out">
+    </div>
+
+    <p class="scroll-cue" id="scrollCue">Scroll to continue</p>
+  </main>
+
+  <!-- PART 3 — Captcha game -->
+  <section class="captcha" id="captcha" aria-hidden="true">
+    <div class="captcha__box" role="dialog" aria-labelledby="captchaTitle">
+      <p class="captcha__prompt">Select all squares with the real</p>
+      <h2 class="captcha__subject" id="captchaTitle">Jesus(es)</h2>
+
+      <div class="captcha__grid" id="captchaGrid">
+        <!-- tiles are built in script.js from the CAPTCHA config -->
+      </div>
+
+      <div class="captcha__footer">
+        <button class="captcha__verify" id="captchaVerify" type="button">Verify</button>
+      </div>
+    </div>
+
+    <!-- After the last round: "I'm not a robot" boxes (built in script.js) -->
+    <div class="robot-field" id="robotField" aria-live="polite"></div>
+
+    <!-- After the "I'm not a robot" boxes: jigsaw slider puzzle (3 rounds) -->
+    <div class="puzzle" id="puzzle" aria-hidden="true">
+      <h2 class="puzzle__title">Verify to continue</h2>
+      <div class="puzzle__image" id="puzzleImage">
+        <div class="puzzle__gap" id="puzzleGap"></div>
+        <div class="puzzle__piece" id="puzzlePiece"><div class="puzzle__piece-img" id="puzzlePieceImg"></div></div>
+      </div>
+      <div class="puzzle__track" id="puzzleTrack">
+        <span class="puzzle__label">Drag the puzzle piece in place</span>
+        <button class="puzzle__handle" id="puzzleHandle" type="button" aria-label="Drag to move the puzzle piece">
+          <svg xmlns="http://www.w3.org/2000/svg" width="37" height="27" viewBox="0 0 37 27" fill="none" aria-hidden="true">
+            <rect x="19.4738" width="2.92105" height="2.44736" fill="black"/>
+            <rect x="19.4738" y="23.6581" width="2.92105" height="2.44736" fill="black"/>
+            <rect x="16.5526" width="2.92105" height="2.44736" fill="black"/>
+            <rect x="16.5526" y="23.6581" width="2.92105" height="2.44736" fill="black"/>
+            <rect x="2.92102" y="4.89551" width="13.6316" height="2.44736" fill="black"/>
+            <rect x="2.92102" y="18.7632" width="13.6316" height="2.44736" fill="black"/>
+            <rect x="16.5526" y="2.44727" width="2.92105" height="2.44736" fill="black"/>
+            <rect x="16.5526" y="21.2108" width="2.92105" height="2.44736" fill="black"/>
+            <rect x="16.5526" y="4.89551" width="2.92105" height="2.44736" fill="black"/>
+            <rect x="16.5526" y="18.7626" width="2.92105" height="2.44736" fill="black"/>
+            <rect x="34.079" y="11.8291" width="2.92105" height="2.44736" fill="black"/>
+            <rect x="34.079" y="11.829" width="2.92105" height="2.44736" fill="black"/>
+            <rect x="31.158" y="9.78955" width="2.92105" height="2.44736" fill="black"/>
+            <rect x="31.158" y="13.8686" width="2.92105" height="2.44736" fill="black"/>
+            <rect x="28.2369" y="7.34229" width="2.92105" height="2.44736" fill="black"/>
+            <rect x="28.2369" y="16.3158" width="2.92105" height="2.44736" fill="black"/>
+            <rect x="25.3158" y="4.89551" width="2.92105" height="2.44736" fill="black"/>
+            <rect y="7.34229" width="2.92105" height="11.421" fill="black"/>
+            <rect x="25.3158" y="18.7626" width="2.92105" height="2.44736" fill="black"/>
+            <rect x="22.3948" y="2.44727" width="2.92105" height="2.44736" fill="black"/>
+            <rect x="22.3948" y="21.2108" width="2.92105" height="2.44736" fill="black"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- FINAL — A note from me (after the third puzzle) -->
+    <section class="final" id="final" aria-hidden="true">
+      <aside class="final__side">
+        <button class="final__arrow" id="finalUp" type="button" aria-label="Back to the top"><svg width="27" height="18" viewBox="0 0 27 18" shape-rendering="crispEdges" aria-hidden="true"><path d="M9 0h9v9H9zM0 9h9v9H0zM18 9h9v9h-9z" fill="#fff"/></svg></button>
+        <h2 class="final__title">A Note From Me!<br>(not AI generated)</h2>
+        <button class="final__arrow" id="finalDown" type="button" aria-label="Scroll down"><svg width="27" height="18" viewBox="0 0 27 18" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h9v9H0zM18 0h9v9h-9zM9 9h9v9H9z" fill="#fff"/></svg></button>
+      </aside>
+
+      <article class="final__article" id="finalArticle">
+        <h3>WHAT IS THIS PROJECT</h3>
+        <p>Computation as a modern day religion is an investigative enquiry towards the relationship between humanity and artificial intelligence. I investigate the twisted relationships people have through the anthropomorphization of computers. In this digital segment, I choose to explore this through the use of games in an eerily creepy way.</p>
+
+        <h3>WHY CAPTCHA GAMES?</h3>
+        <p><b>CAPTCHA</b> is a security test used on websites to check whether you are a real person or an automated bot. The word is an acronym for <b>C</b>ompletely <b>A</b>utomated <b>P</b>ublic <b>T</b>uring test to tell <b>C</b>omputers and <b>H</b>umans <b>A</b>part, coined in 2001 as a deliberate pun on "capture". I wanted to use this as a play on whether or not humans could tell AI generated slop apart from real paintings of Christ. The theme of religion came from a personal observation that the people around me seem to talk about AI as if it is a belief, which forms the basis of religion.</p>
+
+        <h3>CONCLUDING THOUGHTS</h3>
+        <p>So… Having worked on this project for a while now. I have some thoughts that I would like to journal out, to the best of my linguistic abilities.</p>
+        <p class="indent">I recently got into a relationship. (Yes, this is the part that I slowly soft launch my boyfriend but the point being that I was at a house party type of situation, where my boyfriend introduced me to a couple of new friends. The apartment was located around West Village, and the crowd was rather different from my usual hangout group that I tend to be in. I am typically surrounded by people who work in the intersection of art and technology, or rather to be oddly specific, my innermost circle is typically creatives. I haven’t really been exposed to the “outside world” at large. In New York, my friends are typically younger, simply because I am still in college - and well - coming from Singapore, the education system is just so bloody long that the average age for Singaporeans to enter University at the age of 21*. Anyways, back to my ramble session - I was at this house party where I met this white guy named *Jason who works in Advertising, and he was particularly interested in talking to me about his  thoughts on the industry and how he has since moved into tech. He also asked if I had any passion projects outside of work* and I was like yeah I prefer analog hobbies like Ceramics or Crochet because it is the practice of stillness and slowing down that helps me to articulate my thoughts and emotions in the most coherent way. These are things that are off-device, as I recently saw a TikTok where says that human connection or going analog hobbies is a new premium that only the rich could afford. The average person now spends 8 hours scrolling through social-media platforms.</p>
+        <p class="indent">Anyways, Jason showed me a language app that he developed that is somehow better than Duolingo. He believed that robots should take over parliament. He also told me that he thinks I am out of a job upon graduating college. Jason is this caricature a man that is perhaps 6 foot, *I am guessing because my boyfriend is 5ft 7, *i think and he is taller than my bf. At some point, this man pulls out his fishing app that he vibe-coded and according to my boyfriend’s words* not mine, he sold the app for $500 and was really proud of it. *Seemingly much considering the fact that he didn’t own any IP since most of these things were vibe-coded and the buttons and design was generated or scraped by the machine. I find it interesting that the idea of  value is now determined not just by the output, but the idea that good enough is now the new standard, which boils back to the question from Pann Lim’s exhibition “The Life and Death of the Human Soul of Design” that I visited earlier this year during the summer that if good enough is what we as a society has now evolved to, the craft of graphic design, or the practice of any profession at all, will now be at a standstill. This book that I compiled, is not actually about religion, it is on the things that we as a society believe in.</p>
+        <p class="indent">I recently had a conversation with some of my girlfriends at Parsons on why religion, despite being centuries old still hold so much prominence in modern day society. We talked about how people need something to believe in. The idea that perfection that we could aspire to, or the goodness of a non-existent belief. The development of LLMs has since evolved to a spirit of perfection, while seemingly not. The way that LLMs work is based on an average output of a mathematical formula. The idea that good enough for something seemingly so fleeting like Social Media takes place. We live in an attention economy whereby our memories are dictated by a series of hyper capitalistic fast moving campaigns.</p>
+        <p class="indent">In my previous job, I was told that my copywriting skills were not up to standards and was put on a plan to improve the brand’s tone of voice through the use of AI.I spent hours honing in towards ChatGPT’s language - this was in 2022, and eventually became really terrified of writing from the heart without the help or assistance of generative LLMs. I personally feel like I have lost braincells while working on this project and had to google if there are neurological impacts from being exposed to AI Slop. The content is repetitive, the stories are typically done in a loop, similar to the Circle of Ruins that is set within the temple or library in Jorge Luis Borges’s short story. The idea of where humanity is progressing with automation scares me on a personal level when I watch my aging grandparents and father consume AI generated content without being able to tell that it is not real. The act of generating content for a highly addicted social media algorithm is terrifying to society because of its perceived neurological impacts. Will the rates of dementia increase because of the use of AI? If our brains are consistently going through cognitive debt, what are the risks to humanity?</p>
+        <p class="indent">To what end, will it be enough and seemingly when will the AI bubble burst?</p>
+
+        <div class="final__again">
+          <button class="captcha__verify final__again-btn" id="beginAgain" type="button">Begin again</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Appears when a wrong Jesus is clicked -->
+    <p class="captcha__message" id="captchaMessage" aria-live="polite"></p>
+  </section>
+
+  <!-- Gives the page its scroll length once the visitor has entered -->
+  <div class="scroll-track" id="scrollTrack" aria-hidden="true"></div>
+
+  <audio id="bgAudio" src="assets/audio/Openingpage.mp3" loop preload="auto"></audio>
+  <audio id="touchSfx" src="assets/audio/touch.wav" preload="auto"></audio>
+  <!-- Captcha ambient sound -->
+  <audio id="captchaAudio" src="assets/audio/ambient_inner.mp3" loop preload="auto"></audio>
+
+  <script src="script.js"></script>
 </body>
 </html>
