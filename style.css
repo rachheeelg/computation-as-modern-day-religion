@@ -189,7 +189,7 @@ html.captcha-on .captcha {
   padding: 23px 19px 19px 23px;
 }
 .captcha__box[data-cols="4"] .captcha__grid {
-  margin-top: 23px;
+  margin-top: 19px;
   grid-template-columns: repeat(4, 95px);
 }
 
@@ -201,7 +201,7 @@ html.captcha-on .captcha {
   padding: 25px 15px 19px 23px;
 }
 .captcha__box[data-cols="7"] .captcha__grid {
-  margin-top: 26px;
+  margin-top: 22px;
   grid-template-columns: repeat(7, 95px);
 }
 
@@ -213,14 +213,15 @@ html.captcha-on .captcha {
   padding: 26px 21px 19px 23px;
 }
 .captcha__box[data-cols="5"] .captcha__grid {
-  margin-top: 30px;
+  margin-top: 26px;
   grid-template-columns: repeat(5, 95px);
 }
 
 .captcha__prompt {
+  white-space: nowrap; /* stays on one line in the 3×3 box */
   color: #fff;
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 14px;
   font-style: normal;
   font-weight: 500;
   line-height: normal;
@@ -237,7 +238,7 @@ html.captcha-on .captcha {
 }
 
 .captcha__grid {
-  margin-top: 34px;
+  margin-top: 30px; /* 4px less than before, to make room for the 14px prompt */
   display: grid;
   grid-template-columns: repeat(3, 95px);
   gap: 9px 8px;
@@ -289,13 +290,13 @@ html.captcha-on .captcha {
   position: absolute;
   left: 40px;
   bottom: 38px;
-  max-width: 420px;
+  max-width: 560px;
   color: #fff;
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 14px;
   font-style: normal;
   font-weight: 500;
-  line-height: 16px;
+  line-height: 19px;
   white-space: pre-line;
   opacity: 0;
   transition: opacity 0.6s ease;
@@ -351,7 +352,7 @@ html.captcha-on .captcha {
   padding-right: 8px;
   color: #fff;
   font-family: var(--mono);
-  font-size: 20px;
+  font-size: 14px;
   font-weight: 400;
   line-height: normal;
   white-space: nowrap;
@@ -456,7 +457,7 @@ html.captcha-on .captcha {
   justify-content: center;
   color: #fff;
   font-family: var(--mono);
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 500;
   line-height: normal;
   white-space: nowrap;
@@ -533,17 +534,17 @@ html.captcha-on .captcha {
   overscroll-behavior: contain;
   color: #fff;
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 400;
-  line-height: 16px;
+  line-height: 19px;
 }
 .final__article::-webkit-scrollbar { display: none; }
 .final__article:focus { outline: none; }
 
 .final__article h3 {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
-  line-height: 16px;
+  line-height: 19px;
   text-align: center;
   margin: 0 0 10px;
 }
