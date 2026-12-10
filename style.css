@@ -404,7 +404,6 @@ html.captcha-on .captcha {
   overflow: hidden;
 }
 
-/* the hole the piece has to fill, and the piece itself (same jigsaw shape) */
 .puzzle__gap,
 .puzzle__piece-img {
   width: 64px;
@@ -435,7 +434,7 @@ html.captcha-on .captcha {
   height: 44px;
   user-select: none;
 }
-/* the "shadow drag box" the handle slides along */
+
 .puzzle__track::before {
   content: "";
   position: absolute;
@@ -482,8 +481,7 @@ html.captcha-on .captcha {
 .puzzle__handle.snap-back { transition: transform 0.35s ease; }
 .puzzle__handle:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
-/* ---------- Final: "A Note From Me!" article ----------
-   Measured from your 1512 × 982 frame. Left column stays put; the article scrolls. */
+
 .puzzle.out { opacity: 0; visibility: hidden; transition: opacity 1.2s ease, visibility 0s linear 1.2s; }
 
 .final {
